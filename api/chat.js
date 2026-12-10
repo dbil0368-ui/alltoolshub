@@ -90,7 +90,7 @@ export default async function handler(req, res) {
   const firstUserIndex = upstreamMessages.findIndex(item => item.role === "user");
   if (firstUserIndex !== -1) {
     upstreamMessages[firstUserIndex].content =
-      systemInstruction + "\\n\\nUser message:\\n" + upstreamMessages[firstUserIndex].content;
+      systemInstruction + "\n\nUser message:\n" + upstreamMessages[firstUserIndex].content;
   }
   if (Buffer.byteLength(JSON.stringify({ messages: upstreamMessages }), "utf8") > MAX_BODY_BYTES) {
     return res.status(413).json({ error: "The conversation is too large. Start a new chat." });
