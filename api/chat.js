@@ -110,13 +110,32 @@ export default async function handler(req, res) {
   }
 
   try {
-    const upstream = await fetch(parsedUrl.toString(), {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: upstreamMessages })
-    });
+    // Worker deployments may use either { messages: [...] } or a raw
+    // messages array as the JSON request body. Try the documented object
+    // shape first, then retry the alternate shape only for its explicit
+    // message-array validation error.
+    const sendToWorker = async (body) => {
+      const response = await fetch(parsedUrl.toString(), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      const data = await response.json().catch(() => ({}));
+      return { response, data };
+    };
 
-    const payload = await upstream.json().catch(() => ({}));
+    let result = await sendToWorker({ messages: upstreamMessages });
+    let upstream = result.response;
+    let payload = result.data;
+
+    const initialWorkerError = typeof payload?.error === "string" ? payload.error :
+      (typeof payload?.message === "string" ? payload.message : "");
+    if (upstream.status === 400 && initialWorkerError.includes("A valid messages array is required")) {
+      result = await sendToWorker(upstreamMessages);
+      upstream = result.response;
+      payload = result.data;
+    }
+
     if (!upstream.ok || (payload && payload.success === false)) {
       const status = upstream.status === 429 ? 429 : 502;
       const workerMessage = typeof payload.error === "string" ? payload.error :
