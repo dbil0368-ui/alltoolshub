@@ -1,5 +1,5 @@
-const CACHE = "synora-shell-v9";
-const ASSETS = ["/synora/","/synora/index.html","/synora/styles.css","/synora/app.js","/synora/plus-menu.js","/synora/manifest.webmanifest","/synora/icon.svg"];
+const CACHE = "synora-shell-v10";
+const ASSETS = ["/synora/","/synora/index.html","/synora/styles.css","/synora/app.js","/synora/plus-menu.js","/synora/manifest.webmanifest","/synora/icon.svg","/synora/creator-studio.html","/synora/creator-studio.css","/synora/creator-studio.js"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
