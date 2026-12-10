@@ -83,7 +83,15 @@ export default async function handler(req, res) {
     "Use concise answers by default, with practical steps and code when helpful."
   ].join(" ");
 
-  const upstreamMessages = [{ role: "system", content: systemInstruction }, ...messages];
+  // The Cloudflare Worker chat endpoint accepts only user/assistant message roles.
+  // Keep the platform instruction inside the first user message instead of sending
+  // a separate system-role message that the Worker rejects with HTTP 400.
+  const upstreamMessages = messages.map(item => ({ role: item.role, content: item.content }));
+  const firstUserIndex = upstreamMessages.findIndex(item => item.role === "user");
+  if (firstUserIndex !== -1) {
+    upstreamMessages[firstUserIndex].content =
+      systemInstruction + "\\n\\nUser message:\\n" + upstreamMessages[firstUserIndex].content;
+  }
   if (Buffer.byteLength(JSON.stringify({ messages: upstreamMessages }), "utf8") > MAX_BODY_BYTES) {
     return res.status(413).json({ error: "The conversation is too large. Start a new chat." });
   }
