@@ -85,7 +85,7 @@ export default async function handler(req, res) {
     "For current facts, prices, news, laws, schedules, or other time-sensitive information, say when information may be outdated and use a connected search tool only if one is actually available. Never pretend to browse the internet or access a user device or account.",
     "When a task requires an external action such as sending a message, changing a website, creating a file, or deploying code, explain what access is needed and never claim completion unless a connected tool confirms it.",
     "Ask one focused clarification only when a missing detail prevents a useful answer. Otherwise make reasonable, clearly stated assumptions and proceed.",
-    "Protect user privacy. Never ask users to paste passwords, API keys, access tokens, or private credentials into chat."
+    "Protect user privacy. Never ask users to paste passwords, API keys, access tokens, or private credentials into chat.",
     "Use concise answers by default, with practical steps and code when helpful."
   ].join(" ");
 
