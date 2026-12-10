@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f5ff">
+  <title>SYNORA Creator Studio</title>
+  <link rel="stylesheet" href="creator-studio.css?v=1">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/synora/"><span class="brand-mark">S</span><span>SYNORA</span><span class="ultra">ULTRA</span></a>
+    <a class="back-link" href="/synora/">← Main workspace</a>
+  </header>
+  <main class="layout">
+    <section class="intro">
+      <p class="eyebrow">CREATE & DESIGN</p>
+      <h1>Creator Studio</h1>
+      <p>Make a simple poster or social graphic. Add text, shapes, and your own image, then export it as a PNG.</p>
+    </section>
+    <section class="editor">
+      <aside class="tools" aria-label="Design tools">
+        <h2>Design tools</h2>
+        <label for="designTitle">Design name</label>
+        <input id="designTitle" maxlength="60" value="My SYNORA Design">
+        <label for="textInput">Text</label>
+        <textarea id="textInput" rows="3" maxlength="180" placeholder="Type your headline...">Your big idea starts here</textarea>
+        <div class="two">
+          <div><label for="textColor">Text color</label><input id="textColor" type="color" value="#ffffff"></div>
+          <div><label for="fontSize">Text size</label><input id="fontSize" type="range" min="24" max="110" value="56"></div>
+        </div>
+        <button class="action" id="addText" type="button">＋ Add text</button>
+        <label for="shapeType">Add a shape</label>
+        <select id="shapeType"><option value="roundRect">Rounded rectangle</option><option value="circle">Circle</option><option value="line">Line</option></select>
+        <label for="shapeColor">Shape color</label>
+        <input id="shapeColor" type="color" value="#a78bfa">
+        <button class="action secondary" id="addShape" type="button">＋ Add shape</button>
+        <label for="backgroundColor">Background</label>
+        <input id="backgroundColor" type="color" value="#21183f">
+        <label class="upload" for="imageInput">＋ Add your image</label>
+        <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        <div class="tool-actions">
+          <button class="secondary" id="clearDesign" type="button">Clear design</button>
+          <button class="primary" id="downloadDesign" type="button">Download PNG ↓</button>
+        </div>
+        <p class="note" id="status" role="status">Your design stays in this browser until you export it.</p>
+      </aside>
+      <section class="canvas-area">
+        <div class="canvas-heading"><b>Canvas</b><span>1080 × 1080</span></div>
+        <div class="canvas-wrap"><canvas id="designCanvas" width="1080" height="1080" aria-label="Your design canvas"></canvas></div>
+        <p class="hint">Tip: Add text or shapes, then drag items on the canvas to move them.</p>
+      </section>
+    </section>
+  </main>
+  <script src="creator-studio.js?v=1"></script>
+</body>
+</html>
