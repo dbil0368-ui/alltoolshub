@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d1b">
+<meta name="description" content="Discover new releases and find official places to watch movies with SYNORA Movies.">
+<title>SYNORA MOVIES — Discover films</title>
+<style>
+:root{color-scheme:dark;--bg:#100d1b;--panel:#1b1629;--line:#ffffff18;--muted:#aaa2bb;--purple:#a98aff;--text:#f8f5ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#38235b66,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}.top{height:68px;padding:0 max(18px,calc((100vw - 1120px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#100d1bdc;position:sticky;top:0;backdrop-filter:blur(14px);z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.3px}.mark{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#865cf4,#ca83ee);font-size:19px}
+.back{border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:#d9caff;font-size:12px}
+main{max-width:1120px;margin:auto;padding:36px 20px 70px}.hero{padding:42px 0 28px;max-width:760px}.eyebrow{color:var(--purple);font-size:10px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(38px,7vw,66px);line-height:1.02;letter-spacing:-2.5px;margin:12px 0}.hero h1 span{color:#c7aaff}.hero p{color:var(--muted);max-width:600px;margin:0}
+.search-panel{margin:24px 0 18px;padding:14px;background:#1b1629;border:1px solid var(--line);border-radius:17px;display:flex;gap:9px}
+.search-panel input{flex:1;min-width:0;background:#100d1b;border:1px solid var(--line);border-radius:10px;padding:13px;color:white;font:inherit;outline:none}
+.search-panel input:focus{border-color:#a98aff}.search-panel button,.action{border:0;border-radius:10px;padding:0 17px;background:linear-gradient(110deg,#8158ed,#a16be9);color:white;font-weight:750;cursor:pointer}
+.quick{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 34px}.quick a{border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:#d8c9f5;font-size:12px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:34px 0 14px}.section-head h2{font-size:22px;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:4px 0 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{border:1px solid var(--line);background:linear-gradient(145deg,#211a32,#171222);border-radius:16px;padding:20px;min-height:174px}.poster{height:65px;width:65px;border-radius:14px;display:grid;place-items:center;font-size:27px;background:linear-gradient(145deg,#4b326f,#28203c);margin-bottom:16px}.card h3{font-size:16px;margin:0 0 6px}.card p{font-size:12px;color:var(--muted);margin:0 0 15px}.card a{color:#c8adff;font-size:12px;font-weight:700}
+.note{margin-top:24px;border:1px solid #b18cff44;background:#a98aff0d;border-radius:14px;padding:15px;color:#d8cdee;font-size:12px}.note strong{color:white}.small{color:var(--muted);font-size:11px;margin-top:16px}
+@media(max-width:700px){main{padding:22px 16px 55px}.hero{padding-top:28px}.cards{grid-template-columns:1fr}.search-panel{flex-direction:column}.search-panel button{padding:13px}.section-head{align-items:start;flex-direction:column}.top{padding:0 15px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html"><span class="mark">S</span><span>SYNORA <span style="color:#c5a6ff">MOVIES</span></span></a><a class="back" href="index.html">← Back to SYNORA AI</a></header>
+<main>
+<section class="hero"><div class="eyebrow">DISCOVER · EXPLORE · WATCH LEGALLY</div><h1>Stories worth<br><span>your screen time.</span></h1><p>Find new releases, explore films by language, and check which official services offer a movie in your region.</p></section>
+<form class="search-panel" id="movieSearch"><input id="movieQuery" type="search" placeholder="Search a movie title…" aria-label="Movie title" required><button type="submit">Search movies ↗</button></form>
+<nav class="quick" aria-label="Movie discovery shortcuts"><a href="https://www.themoviedb.org/movie?sort_by=release_date.desc" target="_blank" rel="noopener noreferrer">Latest releases ↗</a><a href="https://www.themoviedb.org/movie" target="_blank" rel="noopener noreferrer">Popular movies ↗</a><a href="https://www.justwatch.com/in" target="_blank" rel="noopener noreferrer">Where to watch in India ↗</a><a href="https://www.youtube.com/results?search_query=official+movie+trailers" target="_blank" rel="noopener noreferrer">Official trailers ↗</a></nav>
+<section><div class="section-head"><div><h2>Explore Movies</h2><p>Choose a discovery destination to browse real, current catalogues.</p></div></div>
+<div class="cards">
+<article class="card"><div class="poster">🆕</div><h3>New Releases</h3><p>Browse films ordered by release date.</p><a href="https://www.themoviedb.org/movie?sort_by=release_date.desc" target="_blank" rel="noopener noreferrer">Browse new releases ↗</a></article>
+<article class="card"><div class="poster">🔥</div><h3>Trending & Popular</h3><p>Explore popular titles and what audiences are discovering.</p><a href="https://www.themoviedb.org/movie" target="_blank" rel="noopener noreferrer">Explore popular movies ↗</a></article>
+<article class="card"><div class="poster">🇮🇳</div><h3>Watch in India</h3><p>Check official streaming availability by title and region.</p><a href="https://www.justwatch.com/in" target="_blank" rel="noopener noreferrer">Find legal streaming ↗</a></article>
+<article class="card"><div class="poster">🎞️</div><h3>Movie Trailers</h3><p>Find trailers from official movie studios and distributors.</p><a href="https://www.youtube.com/results?search_query=official+movie+trailers" target="_blank" rel="noopener noreferrer">Browse official trailers ↗</a></article>
+<article class="card"><div class="poster">🌏</div><h3>International Cinema</h3><p>Discover films from different countries and languages.</p><a href="https://www.themoviedb.org/movie" target="_blank" rel="noopener noreferrer">Explore film catalogue ↗</a></article>
+<article class="card"><div class="poster">⬇️</div><h3>Official Downloads</h3><p>Use a provider's own download feature when it is available and permitted.</p><a href="https://www.justwatch.com/in" target="_blank" rel="noopener noreferrer">Check provider options ↗</a></article>
+</div></section>
+<div class="note"><strong>Catalog integration is the next step.</strong> This first Movies page links to live discovery and official availability services. Automatic in-page release feeds, posters, and title details still need a server-side movie-data API connection. SYNORA will not host or link to unauthorised movie copies.</div>
+<p class="small">Movie titles, posters and availability belong to their respective providers. Availability can vary by country and change over time.</p>
+</main>
+<script>
+document.getElementById('movieSearch').addEventListener('submit',function(event){event.preventDefault();const q=document.getElementById('movieQuery').value.trim();if(!q)return;window.open('https://www.themoviedb.org/search?query='+encodeURIComponent(q),'_blank','noopener,noreferrer');});
+</script>
+</body></html>
