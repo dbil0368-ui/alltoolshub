@@ -1,0 +1,16 @@
+name = "synora-movies-api"
+main = "movies-worker.js"
+compatibility_date = "2026-12-26"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "synora-revenue-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "MOVIE_MEDIA"
+bucket_name = "synora-movie-media"
+
+[vars]
+ALLOWED_ORIGIN = "https://alltoolshub-pi.vercel.app"
+DEBUG = "false"
