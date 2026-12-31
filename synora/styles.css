@@ -710,3 +710,9 @@ body:not(.menu-page) .assistant-bubble pre code{padding:0;background:transparent
   body:not(.menu-page) .chat-messages{padding:8px 0;gap:10px}
   body:not(.menu-page) .chat-bubble{width:100%;max-width:100%;padding:14px 15px;font-size:14px;line-height:1.65}
 }
+
+/* Reliable mobile navigation dropdown visibility and touch target */
+.nav-menu-wrap{position:relative;z-index:1002}
+.nav-menu-wrap #menuToggle{touch-action:manipulation;pointer-events:auto;position:relative;z-index:1003}
+.nav-menu-wrap #navDropdown:not([hidden]){display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:absolute!important;right:0!important;top:calc(100% + 8px)!important;z-index:1004!important;width:min(290px,calc(100vw - 28px))!important;max-height:70vh!important;overflow-y:auto!important}
+.nav-menu-wrap #navDropdown[hidden]{display:none!important}
