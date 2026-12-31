@@ -667,3 +667,46 @@ body:not(.menu-page) .chat-panel>.notice{
 
 /* Hide the introductory banner so the full-screen conversation has room */
 body:not(.menu-page) .chat-intro{display:none!important}
+
+
+/* SYNORA chat readability: safe Markdown blocks and full-width mobile bubbles */
+body:not(.menu-page) .chat-messages{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:12px;
+}
+body:not(.menu-page) .chat-bubble{
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  white-space:normal;
+}
+body:not(.menu-page) .assistant-bubble p{margin:0 0 10px}
+body:not(.menu-page) .assistant-bubble p:last-child{margin-bottom:0}
+body:not(.menu-page) .assistant-bubble h1,
+body:not(.menu-page) .assistant-bubble h2,
+body:not(.menu-page) .assistant-bubble h3{margin:0 0 10px;line-height:1.3;color:#302642}
+body:not(.menu-page) .assistant-bubble h1{font-size:1.35em}
+body:not(.menu-page) .assistant-bubble h2{font-size:1.2em}
+body:not(.menu-page) .assistant-bubble h3{font-size:1.08em}
+body:not(.menu-page) .assistant-bubble ul,
+body:not(.menu-page) .assistant-bubble ol{margin:6px 0 12px;padding-left:24px}
+body:not(.menu-page) .assistant-bubble li{margin:4px 0}
+body:not(.menu-page) .assistant-bubble pre{
+  max-width:100%;overflow-x:auto;padding:12px;border-radius:10px;
+  background:#f5f2fa;border:1px solid #e8e1f1;white-space:pre;
+}
+body:not(.menu-page) .assistant-bubble code{
+  padding:2px 5px;border-radius:5px;background:#f0ecf7;
+  font: .92em ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+body:not(.menu-page) .assistant-bubble pre code{padding:0;background:transparent}
+@media(max-width:600px){
+  body:not(.menu-page) .chat-messages{padding:8px 0;gap:10px}
+  body:not(.menu-page) .chat-bubble{width:100%;max-width:100%;padding:14px 15px;font-size:14px;line-height:1.65}
+}
