@@ -262,10 +262,69 @@
     chatNotice.hidden = !visible;
   }
   const chatHistory = [];
+  function appendInlineMarkdown(parent, source) {
+    const pattern = /(\*\*[^*]+\*\*|__[^_]+__|\*[^*\n]+\*|_[^_\n]+_|\x60[^\x60\n]+\x60)/g;
+    let last = 0;
+    for (const match of source.matchAll(pattern)) {
+      if (match.index > last) parent.append(document.createTextNode(source.slice(last, match.index)));
+      const token = match[0];
+      const node = document.createElement(token.startsWith('`') ? 'code' : (token.startsWith('**') || token.startsWith('__') ? 'strong' : 'em'));
+      node.textContent = token.startsWith('`') ? token.slice(1, -1) : token.slice(2, -2);
+      if (node.tagName === 'EM') node.textContent = token.slice(1, -1);
+      parent.append(node);
+      last = match.index + token.length;
+    }
+    if (last < source.length) parent.append(document.createTextNode(source.slice(last)));
+  }
+  function renderMarkdown(parent, source) {
+    const lines = String(source || '').replace(/\r\n?/g, '\n').split('\n');
+    let list = null;
+    let code = false;
+    let codeLines = [];
+    const flushList = () => { if (list) { parent.append(list); list = null; } };
+    const flushCode = () => {
+      const pre = document.createElement('pre');
+      const codeNode = document.createElement('code');
+      codeNode.textContent = codeLines.join('\n');
+      pre.append(codeNode); parent.append(pre); codeLines = [];
+    };
+    for (const line of lines) {
+      if (/^\s*```/.test(line)) {
+        flushList();
+        if (code) flushCode();
+        code = !code;
+        continue;
+      }
+      if (code) { codeLines.push(line); continue; }
+      const heading = line.match(/^\s{0,3}(#{1,3})\s+(.+)$/);
+      const bullet = line.match(/^\s*[-*+]\s+(.+)$/);
+      const numbered = line.match(/^\s*\d+[.)]\s+(.+)$/);
+      if (heading) {
+        flushList();
+        const h = document.createElement('h' + Math.min(heading[1].length, 3));
+        appendInlineMarkdown(h, heading[2]); parent.append(h);
+      } else if (bullet || numbered) {
+        const ordered = !!numbered;
+        if (!list || list.tagName !== (ordered ? 'OL' : 'UL')) {
+          flushList(); list = document.createElement(ordered ? 'ol' : 'ul');
+        }
+        const item = document.createElement('li');
+        appendInlineMarkdown(item, (bullet || numbered)[1]); list.append(item);
+      } else {
+        flushList();
+        if (!line.trim()) continue;
+        const p = document.createElement('p');
+        appendInlineMarkdown(p, line); parent.append(p);
+      }
+    }
+    flushList();
+    if (code) flushCode();
+  }
   function addChatBubble(role, content) {
     const bubble = document.createElement('div');
     bubble.className = 'chat-bubble ' + (role === 'assistant' ? 'assistant-bubble' : 'user-bubble');
-    bubble.textContent = content;
+    if (role === 'assistant') renderMarkdown(bubble, content);
+    else bubble.textContent = content;
     chatMessages.append(bubble);
     chatMessages.scrollTop = chatMessages.scrollHeight;
   }
